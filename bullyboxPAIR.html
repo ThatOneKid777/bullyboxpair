@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anti Bully Box</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .success-message {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 5px;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Anti Bully Box</h1>
+
+    <label for="deviceName">Device Name</label>
+    <input type="text" id="deviceName" placeholder="Enter device name">
+
+    <label for="deviceCode">Device Code</label>
+    <select id="deviceCode">
+      <option value="" disabled selected>Select a device code</option>
+      <option value="2d34588ef5b">2d34588ef5b</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="devicePassword">Device Password</label>
+    <input type="text" id="devicePassword" placeholder="Enter password">
+
+    <button onclick="pairDevice()">Enter</button>
+
+    <div id="successMessage" class="success-message"></div>
+  </div>
+
+  <script>
+    function pairDevice() {
+      const name = document.getElementById("deviceName").value.trim();
+      const code = document.getElementById("deviceCode").value;
+      const password = document.getElementById("devicePassword").value.trim();
+
+      if (!name) {
+        alert("Please enter a device name.");
+        return;
+      }
+
+      if (!code) {
+        alert("Please select a device code.");
+        return;
+      }
+
+      const successMessage = `${name} ${code} Device paired successfully`;
+      const successDiv = document.getElementById("successMessage");
+      successDiv.textContent = successMessage;
+      successDiv.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
+s
